@@ -102,6 +102,24 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 
 **DIAVLO DROP** · One finished beat in, a complete release package out: masters and tagged previews, cover art, visualizer videos for every aspect ratio and ready-to-paste metadata. Described in its README; no public build has been released yet.<br>
 <sub>`Tauri` `Rust` `React` `TypeScript` `FFmpeg` &nbsp;·&nbsp; [Repository](https://github.com/Nikolai-coder/diavlodrop)</sub>
+
+<p>
+<a href="https://github.com/Nikolai-coder/DiavloCord-Installer">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/rail.night.svg">
+<source media="(max-width: 600px)" srcset="assets/line.diavlocord-installer.day.tall.svg">
+<img src="assets/line.diavlocord-installer.day.wide.svg" width="100%" alt="">
+</picture>
+<picture>
+<source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
+<source media="(max-width: 600px)" srcset="assets/line.diavlocord-installer.night.tall.svg">
+<img src="assets/line.diavlocord-installer.night.wide.svg" width="100%" alt="Line 05: DIAVLOCORD INSTALLER. New arrival, not yet documented. Status: shipping; latest release v1.0 on 2026-11-30; 1 installer downloads; 0 stars.">
+</picture>
+</a>
+</p>
+
+**DIAVLOCORD INSTALLER** · A new public repository. No description has been written yet.<br>
+<sub>`PowerShell` `JavaScript` `Go` &nbsp;·&nbsp; [Repository](https://github.com/Nikolai-coder/DiavloCord-Installer) · [Latest release](https://github.com/Nikolai-coder/DiavloCord-Installer/releases/latest)</sub>
 <!-- /factory:lines -->
 
 <!-- factory:control -->
@@ -114,11 +132,11 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/control.night.tall.svg">
-<img src="assets/control.night.wide.svg" width="100%" alt="Telemetry, read on 2026-11-29: 27 releases shipped, 753 installer downloads, 9 stars, 4 public lines, 43 contributions in 26 weeks.">
+<img src="assets/control.night.wide.svg" width="100%" alt="Telemetry, read on 2026-11-30: 28 releases shipped, 754 installer downloads, 9 stars, 5 public lines, 46 contributions in 26 weeks.">
 </picture>
 </p>
 
-<p align="center"><sub>Read from the GitHub API on 2026-11-29. A release's download figure is the counter of its largest file, the installer. The signal is GitHub's contribution calendar, summed per week.</sub></p>
+<p align="center"><sub>Read from the GitHub API on 2026-11-30. A release's download figure is the counter of its largest file, the installer. The signal is GitHub's contribution calendar, summed per week.</sub></p>
 <!-- /factory:control -->
 
 <!-- factory:routing -->
@@ -166,7 +184,7 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/exit.night.tall.svg">
-<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-11-29, seed 3813a9.">
+<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-11-30, seed 4df3e9.">
 </picture>
 </a>
 </p>
