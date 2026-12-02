@@ -88,7 +88,7 @@
      "tag": "v1.4.0",
      "published": "2026-11-08T04:49:55Z",
      "prerelease": false,
-     "downloads": 12
+     "downloads": 14
     },
     {
      "tag": "v1.3.1",
@@ -242,7 +242,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-11-30",
-   "pushed": "2026-11-30",
+   "pushed": "2026-12-01",
    "branch": "main",
    "licence": null,
    "releases": [
@@ -254,9 +254,11 @@
     }
    ],
    "languages": [
-    "PowerShell",
     "JavaScript",
-    "Go"
+    "PowerShell",
+    "Go",
+    "CSS",
+    "Rust"
    ],
    "paths": []
   },
@@ -313,7 +315,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-06-20",
-   "pushed": "2026-11-29",
+   "pushed": "2026-11-30",
    "branch": "main",
    "licence": null,
    "releases": [],
@@ -428,10 +430,10 @@
    ],
    [
     "2026-11-30",
-    3
+    17
    ]
   ]
  },
- "captured": "2026-11-30",
- "seed": "4df3e9"
+ "captured": "2026-12-02",
+ "seed": "4d641b"
 }
