@@ -41,7 +41,7 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/line.diavlo-wav-releases.night.tall.svg">
-<img src="assets/line.diavlo-wav-releases.night.wide.svg" width="100%" alt="Line 01: DIAVLOWAV. A local audio workstation for Windows. Status: shipping; latest release v1.4.0 on 2026-11-08; 738 installer downloads; 8 stars.">
+<img src="assets/line.diavlo-wav-releases.night.wide.svg" width="100%" alt="Line 01: DIAVLOWAV. A local audio workstation for Windows. Status: shipping; latest release v1.4.0 on 2026-11-08; 771 installer downloads; 8 stars.">
 </picture>
 </a>
 </p>
@@ -132,11 +132,11 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/control.night.tall.svg">
-<img src="assets/control.night.wide.svg" width="100%" alt="Telemetry, read on 2026-12-02: 28 releases shipped, 756 installer downloads, 9 stars, 5 public lines, 60 contributions in 26 weeks.">
+<img src="assets/control.night.wide.svg" width="100%" alt="Telemetry, read on 2026-12-03: 28 releases shipped, 789 installer downloads, 9 stars, 5 public lines, 60 contributions in 26 weeks.">
 </picture>
 </p>
 
-<p align="center"><sub>Read from the GitHub API on 2026-12-02. A release's download figure is the counter of its largest file, the installer. The signal is GitHub's contribution calendar, summed per week.</sub></p>
+<p align="center"><sub>Read from the GitHub API on 2026-12-03. A release's download figure is the counter of its largest file, the installer. The signal is GitHub's contribution calendar, summed per week.</sub></p>
 <!-- /factory:control -->
 
 <!-- factory:routing -->
@@ -184,7 +184,7 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/exit.night.tall.svg">
-<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-12-02, seed 4d641b.">
+<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-12-03, seed 6c3e0c.">
 </picture>
 </a>
 </p>
