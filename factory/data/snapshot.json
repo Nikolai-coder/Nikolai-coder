@@ -66,7 +66,7 @@
      "tag": "v0.1.0",
      "published": "2026-06-25T03:50:15Z",
      "prerelease": false,
-     "downloads": 2
+     "downloads": 3
     }
    ],
    "languages": [],
@@ -100,109 +100,109 @@
      "tag": "v1.3.0",
      "published": "2026-09-30T19:08:18Z",
      "prerelease": false,
-     "downloads": 29
+     "downloads": 30
     },
     {
      "tag": "v1.2.0",
      "published": "2026-09-24T18:33:24Z",
      "prerelease": false,
-     "downloads": 34
+     "downloads": 35
     },
     {
      "tag": "v1.1.1",
      "published": "2026-08-20T14:35:30Z",
      "prerelease": false,
-     "downloads": 37
+     "downloads": 38
     },
     {
      "tag": "v1.0.0",
      "published": "2026-07-23T20:25:10Z",
      "prerelease": false,
-     "downloads": 48
+     "downloads": 49
     },
     {
      "tag": "v0.5.1",
      "published": "2026-07-15T19:25:21Z",
      "prerelease": false,
-     "downloads": 34
+     "downloads": 35
     },
     {
      "tag": "v0.5.0",
      "published": "2026-07-12T22:12:31Z",
      "prerelease": false,
-     "downloads": 35
+     "downloads": 36
     },
     {
      "tag": "v0.4.3",
      "published": "2026-07-12T20:12:49Z",
      "prerelease": false,
-     "downloads": 26
+     "downloads": 27
     },
     {
      "tag": "v0.4.2",
      "published": "2026-07-12T07:41:11Z",
      "prerelease": false,
-     "downloads": 24
+     "downloads": 25
     },
     {
      "tag": "v0.4.1",
      "published": "2026-07-11T19:54:43Z",
      "prerelease": false,
-     "downloads": 24
+     "downloads": 25
     },
     {
      "tag": "v0.4.0",
      "published": "2026-07-10T20:02:31Z",
      "prerelease": false,
-     "downloads": 31
+     "downloads": 32
     },
     {
      "tag": "sidecars-demucs-v1",
      "published": "2026-07-10T18:37:43Z",
      "prerelease": false,
-     "downloads": 60
+     "downloads": 61
     },
     {
      "tag": "v0.3.6",
      "published": "2026-07-05T15:33:57Z",
      "prerelease": false,
-     "downloads": 28
+     "downloads": 29
     },
     {
      "tag": "v0.3.5",
      "published": "2026-07-05T05:38:23Z",
      "prerelease": false,
-     "downloads": 27
+     "downloads": 28
     },
     {
      "tag": "v0.3.4",
      "published": "2026-07-04T01:42:40Z",
      "prerelease": false,
-     "downloads": 30
+     "downloads": 31
     },
     {
      "tag": "v0.3.3",
      "published": "2026-06-21T16:13:17Z",
      "prerelease": false,
-     "downloads": 32
+     "downloads": 33
     },
     {
      "tag": "v0.3.1",
      "published": "2026-06-21T04:17:09Z",
      "prerelease": false,
-     "downloads": 26
+     "downloads": 27
     },
     {
      "tag": "v0.3.0",
      "published": "2026-06-20T19:49:23Z",
      "prerelease": false,
-     "downloads": 25
+     "downloads": 26
     },
     {
      "tag": "v0.2.3",
      "published": "2026-06-20T15:41:39Z",
      "prerelease": false,
-     "downloads": 24
+     "downloads": 25
     },
     {
      "tag": "v0.2.1",
@@ -214,19 +214,19 @@
      "tag": "v0.2.0",
      "published": "2026-06-20T00:58:20Z",
      "prerelease": false,
-     "downloads": 25
+     "downloads": 26
     },
     {
      "tag": "v0.1.1",
      "published": "2026-06-19T16:28:38Z",
      "prerelease": false,
-     "downloads": 26
+     "downloads": 27
     },
     {
      "tag": "v0.1.0",
      "published": "2026-06-19T14:40:39Z",
      "prerelease": false,
-     "downloads": 26
+     "downloads": 27
     }
    ],
    "languages": [],
@@ -315,7 +315,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-06-20",
-   "pushed": "2026-12-04",
+   "pushed": "2026-12-05",
    "branch": "main",
    "licence": null,
    "releases": [],
@@ -434,6 +434,6 @@
    ]
   ]
  },
- "captured": "2026-12-05",
- "seed": "7108fe"
+ "captured": "2026-12-06",
+ "seed": "3ec661"
 }
