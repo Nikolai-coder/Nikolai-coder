@@ -80,21 +80,33 @@
    "stars": 8,
    "forks": 2,
    "created": "2026-06-19",
-   "pushed": "2026-11-08",
+   "pushed": "2026-12-09",
    "branch": "main",
    "licence": null,
    "releases": [
     {
+     "tag": "v1.4.1",
+     "published": "2026-12-09T22:59:57Z",
+     "prerelease": false,
+     "downloads": 6
+    },
+    {
+     "tag": "sidecars-ffmpeg-v8.1.2",
+     "published": "2026-12-09T20:23:16Z",
+     "prerelease": true,
+     "downloads": 5
+    },
+    {
      "tag": "v1.4.0",
      "published": "2026-11-08T04:49:55Z",
      "prerelease": false,
-     "downloads": 46
+     "downloads": 49
     },
     {
      "tag": "v1.3.1",
      "published": "2026-10-03T22:13:00Z",
      "prerelease": false,
-     "downloads": 74
+     "downloads": 75
     },
     {
      "tag": "v1.3.0",
@@ -160,7 +172,7 @@
      "tag": "sidecars-demucs-v1",
      "published": "2026-07-10T18:37:43Z",
      "prerelease": false,
-     "downloads": 61
+     "downloads": 65
     },
     {
      "tag": "v0.3.6",
@@ -242,7 +254,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-11-30",
-   "pushed": "2026-12-01",
+   "pushed": "2026-12-09",
    "branch": "main",
    "licence": null,
    "releases": [
@@ -258,7 +270,8 @@
     "PowerShell",
     "Go",
     "CSS",
-    "Rust"
+    "Rust",
+    "Batchfile"
    ],
    "paths": []
   },
@@ -315,7 +328,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-06-20",
-   "pushed": "2026-12-05",
+   "pushed": "2026-12-06",
    "branch": "main",
    "licence": null,
    "releases": [],
@@ -328,10 +341,6 @@
  "activity": {
   "source": "calendar",
   "weeks": [
-   [
-    "2026-06-08",
-    0
-   ],
    [
     "2026-06-15",
     12
@@ -431,9 +440,13 @@
    [
     "2026-11-30",
     17
+   ],
+   [
+    "2026-12-07",
+    3
    ]
   ]
  },
- "captured": "2026-12-06",
- "seed": "3ec661"
+ "captured": "2026-12-10",
+ "seed": "633191"
 }
