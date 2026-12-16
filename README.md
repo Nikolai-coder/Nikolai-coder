@@ -184,7 +184,7 @@ Audio tools that measure instead of guessing, a working method for AI agents, an
 <picture>
 <source media="(prefers-color-scheme: light)" srcset="assets/rail.day.svg">
 <source media="(max-width: 600px)" srcset="assets/exit.night.tall.svg">
-<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-12-16, seed 9887ff.">
+<img src="assets/exit.night.wide.svg" width="100%" alt="Manufactured, not templated. Every plate on this page is drawn by code in this repository. Build 2026-12-16, seed 28598d.">
 </picture>
 </a>
 </p>
