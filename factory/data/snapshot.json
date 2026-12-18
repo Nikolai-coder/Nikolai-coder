@@ -88,7 +88,7 @@
      "tag": "v1.4.1",
      "published": "2026-12-09T22:59:57Z",
      "prerelease": false,
-     "downloads": 6
+     "downloads": 9
     },
     {
      "tag": "sidecars-ffmpeg-v8.1.2",
@@ -447,6 +447,6 @@
    ]
   ]
  },
- "captured": "2026-12-16",
- "seed": "28598d"
+ "captured": "2026-12-18",
+ "seed": "78bca0"
 }
