@@ -8,12 +8,16 @@
 The build never leaves the profile half-written: every plate is rendered and
 inspected in memory first, and files are only touched when all of them pass.
 If the public record cannot be read, the last good snapshot is used instead.
+
+The films in assets/films hold no figures, so they are not part of this build;
+``python3 -m factory.films`` renders them.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import json
 import pathlib
 import re
@@ -22,43 +26,51 @@ import xml.etree.ElementTree as ET
 
 from . import collect, readme
 from .model import view
-from .modules import control, exit as exit_plate, gate, line, rail, routing, vault
-from .theme import THEMES
+from .plates import banner, card, loadout, locked, move, outro, score, ticker, trophies
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "factory" / "registry.json"
 SNAPSHOT = ROOT / "factory" / "data" / "snapshot.json"
 README = ROOT / "README.md"
 ASSETS = ROOT / readme.ASSETS
-BUDGET = 16_000  # bytes allowed for a single plate
+PLATE_BUDGET = 120_000  # bytes a visitor may have to download for one plate, compressed as GitHub serves it
+FILM_BUDGET = 2_600_000  # bytes for one film
 
 FORBIDDEN = {"script", "foreignObject", "image", "iframe", "a", "audio", "video"}
 
 
 def render(model: dict) -> dict[str, str]:
-    """Every plate in every variant, plus one conveyor rail per shift, keyed by file name."""
+    """Every plate in both layouts, keyed by file name."""
     plates: dict[str, str] = {}
-    for theme in THEMES:
-        plates[f"rail.{theme.name}.svg"] = rail.render(theme)
-        for layout in ("wide", "tall"):
-            suffix = f"{theme.name}.{layout}.svg"
-            plates[f"gate.{suffix}"] = gate.render(model, theme, layout)
-            for entry in model["lines"]:
-                plates[f"line.{entry['repo'].lower()}.{suffix}"] = line.render(entry, theme, layout)
-            plates[f"control.{suffix}"] = control.render(model, theme, layout)
-            plates[f"routing.{suffix}"] = routing.render(model, theme, layout)
-            plates[f"vault.{suffix}"] = vault.render(model, theme, layout)
-            plates[f"exit.{suffix}"] = exit_plate.render(model, theme, layout)
+    count = len(model["cards"])
+    for layout in ("wide", "tall"):
+        drawn = {
+            "ticker": ticker.render(model, layout),
+            "select": banner.render("SELECT YOUR GAME", (f"{count} PUBLIC PROJECTS. REAL NUMBERS, READ DAILY.",
+                                                         f"{count} PROJECTS, REAL NUMBERS"), "violet", layout),
+            "score": score.render(model, layout),
+            "trophies": trophies.render(model, layout),
+            "loadout": loadout.render(model, layout),
+            "outro": outro.render(model, layout),
+            **{f"card.{entry['repo'].lower()}": card.render(entry, layout) for entry in model["cards"]},
+            **{f"move.{name}": move.render(name, layout) for name in move.MOVES},
+        }
+        if model["sealed"]:
+            drawn["locked"] = locked.render(model, layout)
+        plates.update({f"{name}.{layout}.svg": markup for name, markup in drawn.items()})
     return plates
+
+
+def weigh(markup: str) -> int:
+    return len(gzip.compress(markup.encode("utf-8"), 6, mtime=0))
 
 
 def inspect(plates: dict[str, str], page: str) -> list[str]:
     """Return every reason the build must not be published. Empty means safe."""
     problems = []
     for name, markup in plates.items():
-        size = len(markup.encode("utf-8"))
-        if size > BUDGET:
-            problems.append(f"{name}: {size} bytes is over the {BUDGET} byte budget")
+        if weigh(markup) > PLATE_BUDGET:
+            problems.append(f"{name}: {weigh(markup)} bytes compressed is over the {PLATE_BUDGET} byte budget")
         try:
             root = ET.fromstring(markup)
         except ET.ParseError as error:
@@ -66,6 +78,9 @@ def inspect(plates: dict[str, str], page: str) -> list[str]:
             continue
         if not root.tag.endswith("}svg") or "viewBox" not in root.attrib:
             problems.append(f"{name}: root element must be <svg> with a viewBox")
+        if "prefers-reduced-motion" not in markup:
+            problems.append(f"{name}: does not hold still for visitors who ask for less motion")
+        ids = {element.attrib["id"] for element in root.iter() if "id" in element.attrib}
         for element in root.iter():
             tag = element.tag.split("}")[-1]
             if tag in FORBIDDEN:
@@ -74,12 +89,21 @@ def inspect(plates: dict[str, str], page: str) -> list[str]:
                 key = key.split("}")[-1]
                 if key.startswith("on") or (key == "href" and not value.startswith("#")):
                     problems.append(f"{name}: attribute {key}={value!r} reaches outside the file")
+                for target in re.findall(r"url\(#([^)]+)\)", value) + ([value[1:]] if key == "href" and value.startswith("#") else []):
+                    if target not in ids:
+                        problems.append(f"{name}: points at #{target}, which is not in the file")
         if re.search(r"url\((?!#)|@import|https?://(?!www\.w3\.org/)", markup):
             problems.append(f"{name}: refers to an external resource")
     problems += readme.audit(page)
     for reference in readme.references(page):
         local = reference.split("#")[0]
-        if local.startswith(f"{readme.ASSETS}/"):
+        if local.startswith(f"{readme.FILMS}/"):
+            file = ROOT / local
+            if not file.exists():
+                problems.append(f"README.md: {reference} has not been rendered (python3 -m factory.films)")
+            elif file.stat().st_size > FILM_BUDGET:
+                problems.append(f"{reference}: {file.stat().st_size} bytes is over the {FILM_BUDGET} byte budget")
+        elif local.startswith(f"{readme.ASSETS}/"):
             if local[len(readme.ASSETS) + 1:] not in plates:
                 problems.append(f"README.md: {reference} is not a plate this build produces")
         elif not (ROOT / local).exists():
@@ -131,10 +155,12 @@ def main(argv: list[str] | None = None) -> int:
                if not path.exists() or path.read_text(encoding="utf-8") != content]
     stale = [path for path in ASSETS.glob("*.svg") if path not in outputs] if ASSETS.exists() else []
 
-    total = sum(len(markup.encode("utf-8")) for markup in plates.values())
-    print(f"{len(plates)} plates, {total / 1024:.0f} KB in all, largest {max(map(len, plates.values()))} bytes. "
-          f"Activity source: {snapshot['activity']['source']}. Seed {snapshot['seed']}, "
-          f"record of {snapshot['captured']}.")
+    for layout in ("wide", "tall"):
+        drawn = [markup for name, markup in plates.items() if name.endswith(f"{layout}.svg")]
+        shown = [ref for ref in readme.references(page) if ref.startswith(f"{readme.FILMS}/") and ref.endswith(f"{layout}.webp")]
+        print(f"{layout}: {len(drawn)} plates, {sum(map(weigh, drawn)) / 1024:.0f} KB compressed; "
+              f"{len(shown)} films, {sum((ROOT / ref).stat().st_size for ref in shown) / 1024:.0f} KB.")
+    print(f"Record of {snapshot['captured']}.")
     for path in changed + stale:
         print(f"  {'stale  ' if path in stale else 'changed'} {path.relative_to(ROOT)}")
 

@@ -74,6 +74,7 @@ class Doc:
         self.css: list[str] = []
         self.body: list[str] = []
         self._ids: dict[str, int] = {}
+        self.known: set[str] = set()  # ids of shared definitions already emitted
 
     def uid(self, prefix: str) -> str:
         """Return an id that is unique inside this document."""
@@ -88,7 +89,7 @@ class Doc:
         self.defs.extend(fragments)
 
     def style(self, *rules: str) -> None:
-        self.css.extend(rules)
+        self.css.extend(rule for rule in rules if rule not in self.css)
 
     def render(self) -> str:
         head = (

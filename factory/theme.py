@@ -1,56 +1,46 @@
-"""Colour and type tokens.
+"""Colours and tempo.
 
-The Factory runs two shifts. NIGHT is served to visitors whose system prefers
-a dark scheme, DAY to everyone else. Both are complete designs, not an
-inversion: night is a lit control room, day is a printed specification sheet.
-Every module draws from these tokens only, so the two shifts never drift.
+One world, one palette: the last light over a volcanic coast, club lasers and
+chrome. The plates are opaque, so they look the same whether the visitor uses
+GitHub in light or in dark.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
+NIGHT, DEEP, PANEL, EDGE = "#07040D", "#0E0817", "#1A1029", "#3A2856"
+BONE, HAZE, DUST = "#F6EFE6", "#B9ABD6", "#8A7AAE"
+RED, EMBER, GOLD, LIME = "#FF2E4D", "#FF7A2F", "#FFC93C", "#C8FF3D"
+CYAN, BLUE, VIOLET, PINK = "#2BE4FF", "#4F7BFF", "#9B5CFF", "#FF3FA4"
+
 MONO = 'ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace'
+
+# The page runs at 100 beats per minute. A beat is 0.6 s, a bar 2.4 s, and every
+# animation on every plate lasts a whole number of beats.
+BEAT = 0.6
+BAR = 4 * BEAT
 
 
 @dataclass(frozen=True)
-class Theme:
-    name: str  # "night" | "day"
-    shift: str  # wording shown on the gate
-    bg0: str  # deepest surface
-    bg1: str  # plate surface
-    bg2: str  # raised surface
-    line: str  # hairline
-    line2: str  # stronger hairline
-    ink: str  # primary type
-    dim: str  # secondary type
-    mute: str  # tertiary type, annotations
-    red: str  # the signal colour
-    violet: str  # the secondary accent
-    sheen: str  # core of the light that scans the wordmark
-    glow: bool  # are light effects (glows, sheens) drawn?
+class Glow:
+    """The two lights a plate is lit with."""
 
-    @property
-    def night(self) -> bool:
-        return self.name == "night"
+    main: str
+    second: str
 
 
-NIGHT = Theme(
-    name="night", shift="NIGHT SHIFT",
-    bg0="#07060A", bg1="#0C0A11", bg2="#14111B",
-    line="#272231", line2="#3D3649",
-    ink="#EDE7DB", dim="#A49EAF", mute="#6E687A",
-    red="#FF2E4D", violet="#8B5CF6", sheen="#FFFFFF",
-    glow=True,
-)
+GLOWS = {
+    "violet": Glow(VIOLET, EMBER),
+    "pink": Glow(PINK, CYAN),
+    "lime": Glow(LIME, CYAN),
+    "gold": Glow(GOLD, RED),
+    "red": Glow(RED, VIOLET),
+    "cyan": Glow(CYAN, VIOLET),
+}
 
-DAY = Theme(
-    name="day", shift="DAY SHIFT",
-    bg0="#F5F1E9", bg1="#EFEADF", bg2="#E7E1D4",
-    line="#D6CFC1", line2="#BCB4A4",
-    ink="#16121C", dim="#57515F", mute="#8B8593",
-    red="#C8102E", violet="#6D28D9", sheen="#16121C",
-    glow=False,
-)
 
-THEMES = (NIGHT, DAY)
+def mix(a: str, b: str, k: float) -> str:
+    """Blend two hex colours; ``k`` is the share of ``b``."""
+    pair = [[int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)] for c in (a, b)]
+    return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(*pair))

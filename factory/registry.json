@@ -1,187 +1,101 @@
 {
   "login": "Nikolai-coder",
-  "site": "CANARY ISLANDS",
-  "output": [
-    "SOFTWARE",
-    "AI",
-    "GAMES",
-    "AUDIOVISUAL"
-  ],
-  "lines": [
+  "cards": [
     {
       "repo": "diavlo-wav-releases",
       "name": "DIAVLOWAV",
+      "title": ["DIAVLO", "WAV"],
       "field": "AUDIO",
       "art": "stems",
+      "glow": "violet",
       "claim": "A local audio workstation for Windows",
-      "summary": "A local audio workstation for Windows: stem separation, mastering, audio-to-MIDI and a model browser that rates every model against your hardware. Processing is local by default, and every figure in the interface is measured, never estimated.",
-      "edge": "Releases are built in CI, checksummed and signed; the app refuses an update whose signature does not match.",
-      "stack": [
-        "Rust",
-        "Tauri 2",
-        "React 19",
-        "TypeScript",
-        "FFmpeg",
-        "Demucs",
-        "Basic Pitch"
-      ],
-      "links": [
-        {
-          "label": "26-second film",
-          "path": "media/diavlowav-hero.mp4"
-        }
-      ]
+      "summary": "Splits a song into six stems, masters it and turns it into MIDI, all on your own machine. Every figure it shows is measured, never guessed, and it refuses an update whose signature does not match.",
+      "specs": [["Stems", "6"]],
+      "stack": ["Rust", "Tauri 2", "React 19", "TypeScript", "FFmpeg", "Demucs", "Basic Pitch"],
+      "links": [{"label": "26-second film", "path": "media/diavlowav-hero.mp4"}],
+      "not_releases": ["sidecars-"]
     },
     {
       "repo": "diavlo-mind",
       "name": "DIAVLO MIND",
+      "title": ["DIAVLO", "MIND"],
       "field": "AI AGENTS",
       "art": "loop",
-      "claim": "A working method for AI agents, with a benchmark",
-      "summary": "A working method for AI agents, packaged as an Agent Skill, a Claude Code plugin with eight subagents and four portable system prompts. It makes a model write down the requirements, pick an effort level, test what it built and report with evidence.",
-      "edge": "It ships with the benchmark that measures what it changes, including the runs where it changed nothing.",
-      "stack": [
-        "Python",
-        "Agent Skills",
-        "Claude Code plugin"
-      ],
-      "links": [
-        {
-          "label": "Benchmark results",
-          "path": "evaluation/results/RESULTS.md"
-        }
-      ]
+      "glow": "pink",
+      "claim": "A working method for AI agents",
+      "summary": "An Agent Skill and a Claude Code plugin with eight subagents. It makes a model write down the requirements, test what it built and report with evidence, and it ships with the benchmark that measures the difference, including the runs where there was none.",
+      "specs": [["Subagents", "8"], ["Licence", "MIT"]],
+      "stack": ["Python", "Agent Skills", "Claude Code plugin"],
+      "links": [{"label": "Benchmark results", "path": "evaluation/results/RESULTS.md"}]
     },
     {
       "repo": "diavlo-player",
       "name": "DIAVLO PLAYER",
+      "title": ["DIAVLO", "PLAYER"],
       "field": "AUDIO",
       "art": "transport",
-      "claim": "A native audio player for Windows",
-      "summary": "A native audio player for Windows with a frameless glass window. Open it, drop a file on it, listen: WAV, FLAC, MP3, AAC, OGG, Opus, AIFF and M4A, from the desktop or the command line.",
-      "edge": "One portable executable, no installer.",
-      "stack": [
-        "Rust",
-        "Slint",
-        "Symphonia",
-        "CPAL",
-        "Windows DWM"
-      ],
+      "glow": "lime",
+      "claim": "Open. Drop. Listen.",
+      "summary": "A native audio player for Windows in a frameless glass window. WAV, FLAC, MP3, AAC, OGG, Opus, AIFF and M4A, from the desktop or the command line. One portable executable, nothing to install.",
+      "specs": [["Formats", "8"], ["Install", "None"]],
+      "stack": ["Rust", "Slint", "Symphonia", "CPAL", "Windows DWM"],
       "links": []
     },
     {
       "repo": "diavlodrop",
       "name": "DIAVLO DROP",
+      "title": ["DIAVLO", "DROP"],
       "field": "AUDIO + VIDEO",
-      "art": "fanout",
-      "claim": "One beat in, a full release package out",
-      "summary": "One finished beat in, a complete release package out: masters and tagged previews, cover art, visualizer videos for every aspect ratio and ready-to-paste metadata.",
-      "edge": "Described in its README; no public build has been released yet.",
-      "stack": [
-        "Tauri",
-        "Rust",
-        "React",
-        "TypeScript",
-        "FFmpeg"
-      ],
+      "art": "drop",
+      "glow": "gold",
+      "metal": "lava",
+      "claim": "One beat in, a full release out",
+      "summary": "One finished beat becomes masters, tagged previews, cover art, visualizers for every aspect ratio and ready-to-paste metadata: 17 files. Still in assembly; the plan is in its README and there is no public build yet.",
+      "specs": [["Beat in", "1"], ["Files out", "17"], ["Video ratios", "3"]],
+      "stack": ["Tauri", "Rust", "React", "TypeScript", "FFmpeg"],
+      "links": []
+    },
+    {
+      "repo": "DiavloCord-Installer",
+      "name": "DIAVLOCORD",
+      "title": ["DIAVLO", "CORD"],
+      "field": "CHAT",
+      "art": "bubble",
+      "glow": "red",
+      "claim": "Your Discord, lighter, with HD voice",
+      "summary": "Puts a soft black theme, 510 kbps stereo voice and a low-memory mode on top of the Discord you already have. Free, no account, no key, and one click takes it all off again. An unofficial mod built on Equicord, so use it at your own risk.",
+      "specs": [["Voice kbps", "510"], ["Price", "Free"]],
+      "stack": ["Go", "JavaScript", "PowerShell", "Equicord"],
       "links": []
     }
   ],
   "components": [
-    {
-      "name": "RUST",
-      "role": "APPLICATION CORE",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlo-player",
-        "diavlodrop"
-      ]
-    },
-    {
-      "name": "TAURI",
-      "role": "DESKTOP SHELL",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlodrop"
-      ]
-    },
-    {
-      "name": "REACT + TYPESCRIPT",
-      "role": "INTERFACE",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlodrop"
-      ]
-    },
-    {
-      "name": "SLINT",
-      "role": "NATIVE INTERFACE",
-      "lines": [
-        "diavlo-player"
-      ]
-    },
-    {
-      "name": "FFMPEG",
-      "role": "ANALYSIS AND RENDERING",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlodrop"
-      ]
-    },
-    {
-      "name": "SYMPHONIA",
-      "role": "AUDIO DECODING",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlo-player"
-      ]
-    },
-    {
-      "name": "CPAL",
-      "role": "AUDIO OUTPUT",
-      "lines": [
-        "diavlo-player"
-      ]
-    },
-    {
-      "name": "DEMUCS",
-      "role": "STEM SEPARATION",
-      "lines": [
-        "diavlo-wav-releases"
-      ]
-    },
-    {
-      "name": "BASIC PITCH",
-      "role": "AUDIO TO MIDI",
-      "lines": [
-        "diavlo-wav-releases"
-      ]
-    },
-    {
-      "name": "PYTHON",
-      "role": "TOOLS AND BENCHMARK",
-      "lines": [
-        "diavlo-mind"
-      ]
-    },
-    {
-      "name": "GITHUB ACTIONS",
-      "role": "BUILDS AND CHECKS",
-      "lines": [
-        "diavlo-wav-releases",
-        "diavlo-mind"
-      ]
-    }
+    {"name": "Rust", "icon": "gear", "repos": ["diavlo-wav-releases", "diavlo-player", "diavlodrop"]},
+    {"name": "Tauri", "icon": "window", "repos": ["diavlo-wav-releases", "diavlodrop"]},
+    {"name": "React + TS", "icon": "braces", "repos": ["diavlo-wav-releases", "diavlodrop"]},
+    {"name": "FFmpeg", "icon": "film", "repos": ["diavlo-wav-releases", "diavlodrop"]},
+    {"name": "Symphonia", "icon": "note", "repos": ["diavlo-wav-releases", "diavlo-player"]},
+    {"name": "GitHub Actions", "icon": "robot", "repos": ["diavlo-wav-releases", "diavlo-mind"]},
+    {"name": "Slint", "icon": "cursor", "repos": ["diavlo-player"]},
+    {"name": "CPAL", "icon": "speaker", "repos": ["diavlo-player"]},
+    {"name": "Demucs", "icon": "split", "repos": ["diavlo-wav-releases"]},
+    {"name": "Basic Pitch", "icon": "keys", "repos": ["diavlo-wav-releases"]},
+    {"name": "Python", "icon": "snake", "repos": ["diavlo-mind"]},
+    {"name": "Go", "icon": "chevrons", "repos": ["DiavloCord-Installer"]}
+  ],
+  "bench": [
+    {"name": "Blender", "icon": "cube"},
+    {"name": "Unreal", "icon": "peak"},
+    {"name": "Roblox", "icon": "brick"},
+    {"name": "Music", "icon": "faders"}
   ],
   "sealed": [
-    "DIAVLO VISUALS",
-    "DIAVLO STUDIO",
-    "DVLBO",
-    "EGG RAIDERS!",
-    "SMASH A PLANET!"
+    {"name": "ANOTOP", "art": "alien"},
+    {"name": "EGG RAIDERS!", "art": "egg"},
+    {"name": "SMASH A PLANET!", "art": "planet"},
+    {"name": "DVLBO", "art": "mask"},
+    {"name": "DIAVLO VISUALS", "art": "screen"},
+    {"name": "DIAVLO STUDIO", "art": "joystick"}
   ],
-  "ignore": [
-    "Nikolai",
-    "Instagram-its-an-app"
-  ]
+  "ignore": ["Nikolai", "Instagram-its-an-app"]
 }

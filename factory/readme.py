@@ -3,120 +3,125 @@
 Only the text between ``<!-- factory:name -->`` and ``<!-- /factory:name -->``
 is rewritten. Everything else in the README is the operator's to edit.
 
-How a plate reaches the visitor
-    Every plate exists as four files: night or day, wide or tall. GitHub's
-    sanitizer keeps ``<picture>``, and on ``<source>`` it keeps ``media`` and
-    the first URL of ``srcset``. It removes ``sizes``, width descriptors and
-    ``srcset`` on ``<img>`` (probed on 2026-11-10), so the choice has to be
-    made with media queries alone.
-
-    On profile pages GitHub also wraps each picture in a ``<themed-picture>``
-    element. When the visitor uses a fixed GitHub theme, that element rewrites
-    every source whose query mentions a colour scheme: sources of the chosen
-    theme are forced on, the others off. A query such as
-    ``(prefers-color-scheme: dark) and (max-width: 600px)`` then loses its
-    width condition, and desktops are served the phone layout.
-
-    So the two conditions are never combined in one query. Each plate is two
-    pictures, one per shift. The first source of a picture names the opposite
-    colour scheme and shows the conveyor rail; when it does not match, a
-    plain width query picks the tall or the wide plate. In every state one
-    picture shows the plate and the other shows a rail: the rail simply
-    changes side between shifts. ``audit`` proves this before a build is
-    written.
+What GitHub lets through, and how the page uses it
+    <picture>   its sanitizer keeps ``media`` and the first URL of ``srcset``
+                on <source>, so a phone gets its own layout and a visitor who
+                asked for less motion gets a still. No query ever names a
+                colour scheme: GitHub rewrites those (probed 2026-11-10), and
+                the plates are opaque, so they need only one version.
+    <details>   opens and closes without a script. The boss fight is five
+                films inside each other's <details>.
 """
 
 from __future__ import annotations
 
 import html
-import itertools
 import re
 
 ASSETS = "assets"
+FILMS = f"{ASSETS}/films"
 NARROW = "(max-width: 600px)"
-DARK = "(prefers-color-scheme: dark)"
-LIGHT = "(prefers-color-scheme: light)"
-SHIFT = {"dark": "night", "light": "day"}
+STILL = "(prefers-reduced-motion: reduce)"
+QUERIES = {NARROW, STILL, f"{STILL} and {NARROW}"}
 
 
-# -- markup -----------------------------------------------------------------
-
-def _slot(stem: str, shift: str, alt: str) -> list[str]:
-    """One picture: the rail when the visitor is on the other shift, else the plate."""
-    other_query, other_shift = (LIGHT, "day") if shift == "night" else (DARK, "night")
-    return [
-        "<picture>",
-        f'<source media="{other_query}" srcset="{ASSETS}/rail.{other_shift}.svg">',
-        f'<source media="{NARROW}" srcset="{stem}.{shift}.tall.svg">',
-        f'<img src="{stem}.{shift}.wide.svg" width="100%" alt="{html.escape(alt, quote=True)}">',
-        "</picture>",
-    ]
+def _img(source: str, alt: str, width: str, align: str = "") -> str:
+    place = f' align="{align}"' if align else ""
+    return f'<img src="{source}" width="{width}"{place} alt="{html.escape(alt, quote=True)}">'
 
 
-def plate(name: str, alt: str, href: str | None = None, rail: str = "above") -> str:
-    """Markup for one plate. ``name`` is the file stem shared by its four variants.
-
-    ``rail`` says where the conveyor rail sits on the night shift, ``above``
-    or ``below`` the plate; on the day shift it is on the other side. The
-    description is carried by the night picture and the day picture is marked
-    decorative, so a screen reader announces each plate exactly once.
-
-    The block opens with ``<p>`` on a line of its own. That makes it one raw
-    HTML block for GitHub's Markdown parser; without it, a leading ``<a>`` is
-    read as inline text and the ``<source>`` lines are torn out of their
-    ``<picture>``.
-    """
-    stem = f"{ASSETS}/{name}"
-    night, day = _slot(stem, "night", alt), _slot(stem, "day", "")
-    rows = day + night if rail == "above" else night + day
-    if href:
-        rows = [f'<a href="{html.escape(href, quote=True)}">', *rows, "</a>"]
-    return "\n".join(["<p>", *rows, "</p>"])
+def plate(name: str, alt: str, width: str = "100%", align: str = "") -> str:
+    """A drawn plate. Reduced motion is handled inside the SVG itself."""
+    return (f'<picture><source media="{NARROW}" srcset="{ASSETS}/{name}.tall.svg">'
+            + _img(f"{ASSETS}/{name}.wide.svg", alt, width, align) + "</picture>")
 
 
-def _line(line: dict) -> str:
-    """One line: its plate, a paragraph of copy, then the stack and the links."""
-    text = f"**{line['name']}** · {line['summary']}"
-    if line.get("edge"):
-        text += f" {line['edge']}"
-    chips = " ".join(f"`{item}`" for item in line.get("stack", []))
-    links = " · ".join(f"[{label}]({url})" for label, url in line["links"])
+def film(name: str, alt: str) -> str:
+    """A rendered film, with a still for visitors who prefer one."""
+    return (f'<picture><source media="{STILL} and {NARROW}" srcset="{FILMS}/{name}.tall.still.webp">'
+            f'<source media="{STILL}" srcset="{FILMS}/{name}.wide.still.webp">'
+            f'<source media="{NARROW}" srcset="{FILMS}/{name}.tall.webp">'
+            + _img(f"{FILMS}/{name}.wide.webp", alt, "100%") + "</picture>")
+
+
+def block(*rows: str) -> str:
+    """Rows of a raw HTML block. It opens with <p> on its own line so that GitHub's parser leaves it alone."""
+    return "\n".join(['<p align="center">', *rows, "</p>"])
+
+
+def link(href: str, content: str) -> str:
+    return f'<a href="{html.escape(href, quote=True)}">{content}</a>'
+
+
+def _card(card: dict) -> str:
+    links = " · ".join(f"[{'**' + label + '**' if i == 0 else label}]({url})" for i, (label, url) in enumerate(card["links"]))
+    stack = " ".join(f"`{item}`" for item in card.get("stack", []))
+    return (block(link(card["url"], plate(f"card.{card['repo'].lower()}", card["alt"])))
+            + f"\n\n**{card['name']}** · {card['summary']}<br>\n{links}<br>\n<sub>{stack}</sub>")
+
+
+def _move(name: str, label: str, *inside: str) -> str:
+    """One choice of the fight. No blank lines: the whole tree has to stay a single HTML block."""
+    return "\n".join(["<details>", f"<summary>{plate(f'move.{name}', label, '92%', 'middle')}</summary>", "<br>", *inside, "</details>"])
+
+
+def _fight() -> str:
+    def says(text: str) -> str:
+        return f'<p align="center">{text}</p>'
+
+    ko = _move("ko", "Attack B: write the failing test first",
+               film("ko", "The duck charges up and fires a beam from its visor. The bug swells, turns white and bursts into cubes. "
+                          "K.O. Confetti. Trophy: Bug Slayer."),
+               says("<b>K.O.</b> The test fails, the fix makes it pass, and the bug never comes back. Production is yours."))
+    reboot = _move("reboot", "Attack A: restart and hope",
+                   film("reboot", "The bug blinks out like a switched-off screen, then pops back bigger. Still there."),
+                   says("Still there. It works on my machine, though."))
+    quack = _move("quack", "Attack B: explain it to the duck",
+                  film("quack", "The duck opens its beak and rings of sound hit the bug. Critical quack, minus 50. "
+                                "The bug's health drops to half."),
+                  says("<b>Critical quack!</b> Halfway through explaining it out loud, you saw it yourself. It is down to half. Finish it:"),
+                  reboot, ko)
+    rm = _move("rm", "Attack A: rm -rf node_modules",
+               film("rm", "The duck throws a box labelled node modules. The bug eats it and grows. No effect: npm install brought it back."),
+               says("No effect. <code>npm install</code> brought it straight back, and it looks well fed. Try the other one."))
     return "\n\n".join([
-        plate(f"line.{line['repo'].lower()}", line["alt"], line["url"]),
-        text + "<br>\n<sub>" + " &nbsp;·&nbsp; ".join(part for part in (chips, links) if part) + "</sub>",
-    ])
-
-
-def _legend(view: dict) -> str:
-    """One line under the telemetry plate that says exactly what each figure counts."""
-    if view["activity"]["source"] == "calendar":
-        signal = "The signal is GitHub's contribution calendar, summed per week."
-    else:
-        signal = f"The signal counts commits by @{view['login']} in public repositories, per week."
-    return ('<p align="center"><sub>Read from the GitHub API on ' + view["captured"] + ". A release's download "
-            "figure is the counter of its largest file, the installer. " + signal + "</sub></p>")
+        block(film("idle", "Boss fight. On the left the Diavlo Duck, a white duck with devil horns, headphones and a red LED visor. "
+                           "On the right The Bug, a beetle the size of a van. The stage is a server room with a neon sign that says "
+                           "production. Choose your attack.")),
+        block("<b>This page cannot run a single line of script. You can fight anyway.</b><br>", "Press a move."),
+        rm, quack])
 
 
 def blocks(view: dict) -> dict[str, str]:
     """All generated README blocks, keyed by marker name."""
     totals = view["totals"]
-    activity = view["activity"]
-    kind = "contributions" if activity["source"] == "calendar" else "public commits"
-    return {
-        "gate": plate("gate", "DIAVLO Factory. The wordmark read as a signal chain: DI, direct in. "
-                              "AV, audio and visual. LO, line out.", rail="below"),
-        "lines": "\n\n".join(_line(line) for line in view["lines"]),
-        "control": plate("control", f"Telemetry, read on {view['captured']}: {totals['releases']} releases shipped, "
-                                    f"{totals['downloads']} installer downloads, {totals['stars']} stars, "
-                                    f"{totals['lines']} public lines, {activity['total']} {kind} in "
-                                    f"{len(activity['weeks'])} weeks.") + "\n\n" + _legend(view),
-        "routing": plate("routing", "Routing matrix, as stated by each repository. " + " ".join(
-            f"{component['name']}: {', '.join(view['lines'][i - 1]['name'] for i in component['lines'])}."
-            for component in view["components"] if component["lines"])),
-        "vault": plate("vault", "Sealed bays, declared but not public: " + ", ".join(view["sealed"]) + "."),
-        "exit": plate("exit", "Manufactured, not templated. Every plate on this page is drawn by code in this "
-                              f"repository. Build {view['captured']}, seed {view['seed']}.", "factory/README.md"),
+    trophies = view["trophies"]
+    won = [t for t in trophies if t["done"]]
+    chasing = [t for t in trophies if not t["done"]]
+    login = view["login"]
+    out = {
+        "title": block(link("#play", film(
+            "title", "DIAVLO, in chrome letters. A white duck with devil horns, headphones and a red LED visor dances on the roof of a "
+                     "speeding guagua, in front of a wall of speakers and a solar eclipse. A volcano erupts on every beat. Press start.")))
+        + "\n\n" + block(plate("ticker", "Destination sign: " + ". ".join(view["ticker"]) + ".")),
+        "cards": "\n\n".join([block(plate("select", f"Select your game. {totals['lines']} public projects."))]
+                             + [_card(card) for card in view["cards"]]),
+        "fight": _fight(),
+        "score": block(plate("score", f"High scores, read on {view['captured']}: {totals['releases']} releases, {totals['downloads']} "
+                                      f"downloads, {totals['stars']} stars, {totals['lines']} public projects. An equalizer shows the "
+                                      "downloads of every release."))
+        + "\n\n" + block(plate("trophies", f"Trophies, {len(won)} of {len(trophies)} unlocked. "
+                               + " ".join(f"{t['name'].capitalize()}: {t['detail'].lower()}." for t in won) + " Still locked: "
+                               + ", ".join(f"{t['name'].lower()} at {t['detail']}" for t in chasing) + ".")),
+        "loadout": block(plate("loadout", "Loadout. " + " ".join(
+            f"{part['name']}: {part['count']} project{'s' if part['count'] != 1 else ''}." for part in view["components"])
+            + " On the bench: " + ", ".join(tool["name"] for tool in view["bench"]) + ".")),
+        "outro": block(link(f"https://github.com/{login}?tab=repositories", plate(
+            "outro", "Continue? The guagua drives away into the sunset with the duck still dancing on the roof. All repositories."))),
     }
+    out["locked"] = block(plate("locked", "Locked characters, not public yet: "
+                                + ", ".join(entry["name"] for entry in view["sealed"]) + ".")) if view["sealed"] else ""
+    return out
 
 
 def weave(text: str, generated: dict[str, str]) -> str:
@@ -135,72 +140,27 @@ def references(text: str) -> list[str]:
     return sorted({ref for ref in found if not re.match(r"[a-z]+:|#", ref)})
 
 
-# -- proof ------------------------------------------------------------------
-
-def _matches(query: str, system: str, narrow: bool) -> bool:
-    """Evaluate one of the three media queries this page is allowed to use."""
-    if query == NARROW:
-        return narrow
-    if query in (DARK, LIGHT):
-        return (query == DARK) == (system == "dark")
-    raise ValueError(f"media query {query!r} is not one the audit can prove safe")
-
-
-def shown(sources: list[tuple[str, str]], fallback: str, mode: str, element: bool, system: str, narrow: bool) -> str:
-    """Which file a ``<picture>`` displays for one visitor.
-
-    ``mode`` is the visitor's GitHub appearance setting (``auto``, ``light``
-    or ``dark``), ``element`` says whether the page defines ``<themed-picture>``
-    (profile pages do; the newer repository view does not), ``system`` is the
-    colour scheme the browser reports and ``narrow`` is the width test.
-
-    This follows the HTML rule (the first source whose query matches wins,
-    otherwise the ``<img>``) and GitHub's rewrite, read from its own script on
-    2026-11-10: with a fixed theme, any source whose query contains a colour
-    scheme is switched fully on or fully off, whatever else the query says.
-    """
-    forcing = element and mode != "auto" and any("prefers-color-scheme" in query for query, _ in sources)
-    for query, file in sources:
-        if forcing and "prefers-color-scheme" in query:
-            # GitHub tests for "light" first, so a query naming both counts as light.
-            theme = "light" if "prefers-color-scheme: light" in query else "dark"
-            if theme == mode:
-                return file
-            continue
-        if _matches(query, system, narrow):
-            return file
-    return fallback
-
-
 def audit(page: str) -> list[str]:
-    """Check every plate of the README in every state a visitor can be in.
-
-    Returns the problems found; an empty list means that each block shows
-    exactly one plate, in the right shift and layout, and rails of that same
-    shift in its other slots.
-    """
+    """Check the parts of the markup that GitHub is picky about. An empty list means it is safe."""
     problems = []
-    states = list(itertools.product(("auto", "light", "dark"), (True, False), ("light", "dark"), (True, False)))
-    for block in re.findall(r"^<p>\n(.*?)\n</p>$", page, re.S | re.M):
-        pictures = [(re.findall(r'<source media="([^"]*)" srcset="([^"]*)">', body),
-                     re.search(r'<img src="([^"]*)"', body).group(1))
-                    for body in re.findall(r"<picture>(.*?)</picture>", block, re.S)]
-        if not pictures:
+    for query in set(re.findall(r'media="([^"]*)"', page)) - QUERIES:
+        problems.append(f"README.md: media query {query!r} has not been proved to survive GitHub")
+    for body in re.findall(r"<picture>(.*?)</picture>", page, re.S):
+        wide = re.search(r'<img src="([^"]*)\.wide\.(svg|webp)"', body)
+        if not wide:
+            problems.append(f"README.md: a picture has no wide version: {body[:80]}")
             continue
-        label = pictures[0][1].split("/")[-1].split(".night.")[0].split(".day.")[0]
-        for mode, element, system, narrow in states:
-            shift = SHIFT[mode if element and mode != "auto" else system]
-            want = f".{shift}.{'tall' if narrow else 'wide'}.svg"
-            try:
-                files = [shown(sources, fallback, mode, element, system, narrow) for sources, fallback in pictures]
-            except ValueError as error:
-                problems.append(f"README.md: {label}: {error}")
-                break
-            plates = [file for file in files if not file.startswith(f"{ASSETS}/rail.")]
-            rails = [file for file in files if file.startswith(f"{ASSETS}/rail.")]
-            if len(plates) != 1 or not plates[0].endswith(want) or any(r != f"{ASSETS}/rail.{shift}.svg" for r in rails):
-                state = (f"GitHub theme {mode}, {'profile page' if element else 'repository view'}, "
-                         f"system {system}, {'phone' if narrow else 'desktop'}")
-                problems.append(f"README.md: {label} resolves to {files} for [{state}], expected one *{want}")
-                break
+        stem, kind = wide.groups()
+        if f'media="{NARROW}" srcset="{stem}.tall.{kind}"' not in body:
+            problems.append(f"README.md: {stem} has no phone layout")
+        if not re.search(r'alt="[^"]{12,}"', body):
+            problems.append(f"README.md: {stem} is not described for people who cannot see it")
+    for name in re.findall(r'href="#([^"]+)"', page):
+        if f'<a name="{name}"></a>' not in page:
+            problems.append(f"README.md: #{name} leads nowhere")
+    if page.count("<details>") != page.count("</details>"):
+        problems.append("README.md: unbalanced <details>")
+    for tree in re.findall(r"^<details>\n.*?^</details>$(?=\n\n|\n<!--)", page, re.S | re.M):
+        if "\n\n" in tree:
+            problems.append("README.md: a blank line inside <details> would end its HTML block")
     return problems

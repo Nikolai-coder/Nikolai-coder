@@ -1,9 +1,9 @@
 """Collect the public record from the GitHub API.
 
 Only facts that anyone can read without logging in are used: public
-repositories, their releases, download counters, stars and commit dates.
+repositories, their releases, download counters, languages and stars.
 Nothing here is estimated. When a value does not exist it stays ``None`` and
-the instruments print a dash.
+the plates print a dash.
 
 Failure policy
     Every request is retried with a pause. If the record still cannot be
@@ -14,7 +14,6 @@ Failure policy
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import json
 import os
 import time
@@ -23,7 +22,6 @@ import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
-WEEKS = 26  # length of the activity window
 HEARTBEAT_DAYS = 30  # refresh the build date at least this often (see ``snapshot``)
 
 
@@ -161,65 +159,7 @@ def _paths(login: str, repo: dict, wanted: list[str], token: str | None) -> list
     return [path for path in wanted if path in present]
 
 
-def _monday(day: dt.date) -> dt.date:
-    return day - dt.timedelta(days=day.weekday())
-
-
-def _window(today: dt.date) -> list[dt.date]:
-    """Mondays of the last ``WEEKS`` weeks, oldest first, ending with the current week."""
-    last = _monday(today)
-    return [last - dt.timedelta(weeks=WEEKS - 1 - index) for index in range(WEEKS)]
-
-
-def _commit_weeks(login: str, repos: list[dict], token: str | None, today: dt.date) -> list[list]:
-    """Commits attributed to the account in its public repositories, per week."""
-    window = _window(today)
-    counts = {week: 0 for week in window}
-    since = f"{window[0].isoformat()}T00:00:00Z"
-    for repo in repos:
-        if repo["fork"]:
-            continue
-        try:
-            commits = _pages(f"/repos/{login}/{repo['name']}/commits", token, author=login, since=since)
-        except Missing:
-            continue
-        for commit in commits:
-            week = _monday(dt.date.fromisoformat(commit["commit"]["author"]["date"][:10]))
-            if week in counts:
-                counts[week] += 1
-    return [[week.isoformat(), counts[week]] for week in window]
-
-
-_CALENDAR = """query($login: String!) { user(login: $login) { contributionsCollection {
-  contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }"""
-
-
-def _calendar_weeks(login: str, token: str | None, today: dt.date) -> list[list] | None:
-    """The contribution calendar, per week. Needs a token; ``None`` when unavailable."""
-    if not token:
-        return None
-    body = json.dumps({"query": _CALENDAR, "variables": {"login": login}}).encode("utf-8")
-    try:
-        answer, _ = _request(f"{API}/graphql", token, body)
-        weeks = answer["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
-    except (Unavailable, Missing, KeyError, TypeError):
-        return None
-    window = _window(today)
-    counts = {week: 0 for week in window}
-    for week in weeks:
-        for day in week["contributionDays"]:
-            monday = _monday(dt.date.fromisoformat(day["date"]))
-            if monday in counts:
-                counts[monday] += day["contributionCount"]
-    return [[week.isoformat(), counts[week]] for week in window]
-
-
 # -- snapshot ---------------------------------------------------------------
-
-def _seed(facts: dict) -> str:
-    canonical = json.dumps(facts, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha1(canonical).hexdigest()[:6]
-
 
 def snapshot(registry: dict, previous: dict | None, today: dt.date, token: str | None = None) -> dict:
     """Read the public record and return a new snapshot.
@@ -227,36 +167,24 @@ def snapshot(registry: dict, previous: dict | None, today: dt.date, token: str |
     ``captured`` only moves when a fact changed, or after ``HEARTBEAT_DAYS``
     without change. The heartbeat keeps the build date honest and gives the
     repository the activity GitHub requires to keep scheduled workflows on.
-    ``seed`` is a short fingerprint of the repositories; the gate draws its
-    skyline from it.
     """
     token = token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     login = registry["login"]
-    known = sorted({line["repo"] for line in registry["lines"]} | set(registry.get("ignore", [])) | {login}
+    known = sorted({card["repo"] for card in registry["cards"]} | set(registry.get("ignore", [])) | {login}
                    | {repo["name"] for repo in (previous or {}).get("repos", [])})
     repos = _list_repos(login, token, known)
-    wanted = {line["repo"]: [link["path"] for link in line.get("links", []) if "path" in link]
-              for line in registry["lines"]}
+    wanted = {card["repo"]: [link["path"] for link in card.get("links", []) if "path" in link]
+              for card in registry["cards"]}
     for repo in repos:
         own = not repo["fork"]
         repo["releases"] = _releases(login, repo["name"], token) if own else []
         repo["languages"] = _languages(login, repo["name"], token) if own else []
         repo["paths"] = _paths(login, repo, wanted.get(repo["name"], []), token) if own else []
 
-    calendar = _calendar_weeks(login, token, today)
-    if calendar is not None:
-        activity = {"source": "calendar", "weeks": calendar}
-    elif previous and previous.get("activity", {}).get("source") == "calendar":
-        activity = previous["activity"]  # keep one definition rather than flip between two
-    else:
-        activity = {"source": "commits", "weeks": _commit_weeks(login, repos, token, today)}
-
-    facts = {"schema": 1, "login": login, "repos": repos, "activity": activity}
+    facts = {"schema": 2, "login": login, "repos": repos}
     captured = today.isoformat()
     if previous and all(previous.get(key) == value for key, value in facts.items()):
         age = (today - dt.date.fromisoformat(previous["captured"])).days
         if age < HEARTBEAT_DAYS:
             captured = previous["captured"]
-    # The seed follows the repositories only: it moves when something ships, is
-    # starred or is downloaded, not when the activity window slides by a week.
-    return {**facts, "captured": captured, "seed": _seed({"login": login, "repos": repos})}
+    return {**facts, "captured": captured}
