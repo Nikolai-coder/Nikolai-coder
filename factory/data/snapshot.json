@@ -77,7 +77,7 @@
    "description": "DIAVLOWAV — a local audio workstation for Windows: stem separation, mastering, audio-to-MIDI and model management. By Nikolai Coder.",
    "fork": false,
    "archived": false,
-   "stars": 8,
+   "stars": 9,
    "forks": 2,
    "created": "2026-06-19",
    "pushed": "2026-12-09",
@@ -333,10 +333,11 @@
    "licence": null,
    "releases": [],
    "languages": [
-    "Python"
+    "Python",
+    "C"
    ],
    "paths": []
   }
  ],
- "captured": "2026-12-23"
+ "captured": "2026-12-24"
 }

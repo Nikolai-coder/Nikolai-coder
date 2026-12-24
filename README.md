@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/ticker.tall.svg"><img src="assets/ticker.wide.svg" width="100%" alt="Destination sign: DIAVLO FACTORY. NEXT STOP: DIAVLOWAV 1.4.1. 28 RELEASES SHIPPED. 764 DOWNLOADS. 9 STARS. THIS PAGE RUNS AT 100 BPM. HECHO EN CANARIAS."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/ticker.tall.svg"><img src="assets/ticker.wide.svg" width="100%" alt="Destination sign: DIAVLO FACTORY. NEXT STOP: DIAVLOWAV 1.4.1. 28 RELEASES SHIPPED. 764 DOWNLOADS. 10 STARS. THIS PAGE RUNS AT 100 BPM. HECHO EN CANARIAS."></picture>
 </p>
 <!-- /factory:title -->
 
@@ -117,11 +117,11 @@ Press a move.
 
 <!-- factory:score -->
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2026-12-23: 28 releases, 764 downloads, 9 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2026-12-24: 28 releases, 764 downloads, 10 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/trophies.tall.svg"><img src="assets/trophies.wide.svg" width="100%" alt="Trophies, 6 of 8 unlocked. First blood: 2026.06.19. Speedrun: 18 in 30 days. Version one: 2026.07.23. Shipped 25: 28 releases. 500 club: 764 downloads. Polyglot: 7 languages. Still locked: 10 stars at 9/10, 1000 club at 764/1000."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/trophies.tall.svg"><img src="assets/trophies.wide.svg" width="100%" alt="Trophies, 7 of 10 unlocked. First blood: 2026.06.19. Speedrun: 18 in 30 days. Version one: 2026.07.23. Shipped 25: 28 releases. 500 club: 764 downloads. Polyglot: 8 languages. 10 stars: 10 stars. Still locked: 25 stars at 10/25, 1000 club at 764/1000, ship 50 at 28/50."></picture>
 </p>
 <!-- /factory:score -->
 
