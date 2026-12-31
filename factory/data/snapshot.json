@@ -88,7 +88,7 @@
      "tag": "v1.4.1",
      "published": "2026-12-09T22:59:57Z",
      "prerelease": false,
-     "downloads": 13
+     "downloads": 15
     },
     {
      "tag": "sidecars-ffmpeg-v8.1.2",
@@ -100,7 +100,7 @@
      "tag": "v1.4.0",
      "published": "2026-11-08T04:49:55Z",
      "prerelease": false,
-     "downloads": 49
+     "downloads": 51
     },
     {
      "tag": "v1.3.1",
@@ -328,7 +328,7 @@
    "stars": 0,
    "forks": 0,
    "created": "2026-06-20",
-   "pushed": "2026-12-29",
+   "pushed": "2026-12-30",
    "branch": "main",
    "licence": null,
    "releases": [],
@@ -339,5 +339,5 @@
    "paths": []
   }
  ],
- "captured": "2026-12-30"
+ "captured": "2026-12-31"
 }

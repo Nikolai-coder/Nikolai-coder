@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/ticker.tall.svg"><img src="assets/ticker.wide.svg" width="100%" alt="Destination sign: DIAVLO FACTORY. NEXT STOP: DIAVLOWAV 1.4.1. 28 RELEASES SHIPPED. 767 DOWNLOADS. 10 STARS. THIS PAGE RUNS AT 100 BPM. HECHO EN CANARIAS."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/ticker.tall.svg"><img src="assets/ticker.wide.svg" width="100%" alt="Destination sign: DIAVLO FACTORY. NEXT STOP: DIAVLOWAV 1.4.1. 28 RELEASES SHIPPED. 771 DOWNLOADS. 10 STARS. THIS PAGE RUNS AT 100 BPM. HECHO EN CANARIAS."></picture>
 </p>
 <!-- /factory:title -->
 
@@ -34,7 +34,7 @@ Made in the Canary Islands, supervised by a duck.
 </p>
 
 <p align="center">
-<a href="https://github.com/Nikolai-coder/diavlo-wav-releases"><picture><source media="(max-width: 600px)" srcset="assets/card.diavlo-wav-releases.tall.svg"><img src="assets/card.diavlo-wav-releases.wide.svg" width="100%" alt="DIAVLOWAV. A local audio workstation for Windows. Status: shipping. Version 1.4.1, released 2026-12-09. 748 downloads over 24 releases. Stems: 6."></picture></a>
+<a href="https://github.com/Nikolai-coder/diavlo-wav-releases"><picture><source media="(max-width: 600px)" srcset="assets/card.diavlo-wav-releases.tall.svg"><img src="assets/card.diavlo-wav-releases.wide.svg" width="100%" alt="DIAVLOWAV. A local audio workstation for Windows. Status: shipping. Version 1.4.1, released 2026-12-09. 752 downloads over 24 releases. Stems: 6."></picture></a>
 </p>
 
 **DIAVLOWAV** · Splits a song into six stems, masters it and turns it into MIDI, all on your own machine. Every figure it shows is measured, never guessed, and it refuses an update whose signature does not match.<br>
@@ -117,11 +117,11 @@ Press a move.
 
 <!-- factory:score -->
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2026-12-30: 28 releases, 767 downloads, 10 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2026-12-31: 28 releases, 771 downloads, 10 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/trophies.tall.svg"><img src="assets/trophies.wide.svg" width="100%" alt="Trophies, 7 of 10 unlocked. First blood: 2026.06.19. Speedrun: 18 in 30 days. Version one: 2026.07.23. Shipped 25: 28 releases. 500 club: 767 downloads. Polyglot: 8 languages. 10 stars: 10 stars. Still locked: 25 stars at 10/25, 1000 club at 767/1000, ship 50 at 28/50."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/trophies.tall.svg"><img src="assets/trophies.wide.svg" width="100%" alt="Trophies, 7 of 10 unlocked. First blood: 2026.06.19. Speedrun: 18 in 30 days. Version one: 2026.07.23. Shipped 25: 28 releases. 500 club: 771 downloads. Polyglot: 8 languages. 10 stars: 10 stars. Still locked: 25 stars at 10/25, 1000 club at 771/1000, ship 50 at 28/50."></picture>
 </p>
 <!-- /factory:score -->
 
