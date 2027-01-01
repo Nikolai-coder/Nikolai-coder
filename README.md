@@ -117,7 +117,7 @@ Press a move.
 
 <!-- factory:score -->
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2026-12-31: 28 releases, 771 downloads, 10 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/score.tall.svg"><img src="assets/score.wide.svg" width="100%" alt="High scores, read on 2027-01-01: 28 releases, 771 downloads, 10 stars, 5 public projects. An equalizer shows the downloads of every release."></picture>
 </p>
 
 <p align="center">
